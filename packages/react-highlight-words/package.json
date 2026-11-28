@@ -1,6 +1,6 @@
 {
   "name": "@cp949/react-highlight-words",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "React component and headless utilities for highlighting query matches inside text.",
   "license": "MIT",
   "author": "cp949",
@@ -10,7 +10,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/cp949/react-highlight-words.git",
+    "url": "git+https://github.com/cp949/react-highlight-words.git",
     "directory": "packages/react-highlight-words"
   },
   "type": "module",
@@ -38,8 +38,7 @@
     "check-types": "tsc --noEmit",
     "clean": "rimraf dist .turbo",
     "pack:dry-run": "pnpm build && pnpm pack --dry-run",
-    "release:check": "pnpm test:run && pnpm check-types && pnpm build && pnpm pack --dry-run",
-    "publish:npm": "pnpm release:check && pnpm publish --access public --no-git-checks"
+    "release:check": "pnpm test:run && pnpm check-types && pnpm build && pnpm pack --dry-run"
   },
   "keywords": [
     "react",
@@ -59,15 +58,15 @@
     "@repo/typescript-config": "workspace:*",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.4",
     "tsdown": "^0.23.7",
     "typescript": "7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "publishConfig": {
     "access": "public"

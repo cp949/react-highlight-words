@@ -21,7 +21,7 @@ GitHub: <https://github.com/cp949/react-highlight-words.git>
 ## 요구 사항
 
 - Node.js `>=22.22.2`
-- pnpm `10.33.2`
+- pnpm 버전은 루트 `package.json`의 `packageManager`를 따릅니다.
 
 ## 스크립트
 
@@ -65,16 +65,19 @@ pnpm audit
 
 ## 배포
 
-배포 전에는 아래 명령으로 릴리스 검증을 실행합니다.
+[`release.yml`](./.github/workflows/release.yml)은 `v*` 태그를 push하면 실행됩니다. 태그 커밋이 `main`에 포함되고, 태그 이름이 라이브러리 버전과 일치하며, `pnpm release:check`가 통과하면 OIDC로 npm에 배포합니다.
 
-```sh
-pnpm release:check
-```
+워크플로 파일을 GitHub에 올린 뒤, [npm 패키지 설정](https://www.npmjs.com/package/@cp949/react-highlight-words/access)에서 GitHub Actions Trusted Publisher를 한 번 등록합니다.
 
-npm 로그인과 실제 배포 권한 확인 후에는 아래 명령으로 공개 scoped package 를 배포합니다.
+| 항목 | 값 |
+| --- | --- |
+| Organization or user | `cp949` |
+| Repository | `react-highlight-words` |
+| Workflow filename | `release.yml` |
+| Environment name | 비워 둠 |
+| Allowed actions | `npm publish` 허용 |
 
-```sh
-pnpm publish:npm
-```
-
-위 명령은 실제 npm publish 를 실행하므로, npm 로그인과 `@cp949` scope 권한 확인을 먼저 마친 뒤 사용합니다.
+1. [라이브러리 package.json](./packages/react-highlight-words/package.json)의 `version`을 npm에 아직 배포되지 않았고 Git에 태그가 없는 버전으로 올립니다.
+2. `pnpm release:check`를 실행하고 버전 변경 커밋을 `main`에 반영합니다.
+3. 원격 `main`에 올라간 해당 커밋에 `v<version>` 태그를 만들고 그 태그를 push합니다.
+4. `gh run list --workflow release.yml`로 결과를 확인합니다.

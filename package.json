@@ -13,16 +13,15 @@
     "format": "oxfmt",
     "check-types": "turbo run check-types",
     "test": "pnpm --filter @cp949/react-highlight-words test:run",
-    "release:check": "pnpm lint && pnpm check-types && pnpm test && pnpm build && pnpm --filter @cp949/react-highlight-words pack:dry-run",
-    "publish:npm": "pnpm --filter @cp949/react-highlight-words publish:npm"
+    "release:check": "pnpm lint && pnpm check-types && pnpm test && pnpm build && pnpm --filter @cp949/react-highlight-words pack:dry-run"
   },
   "devDependencies": {
-    "oxfmt": "0.78.0",
-    "oxlint": "1.93.0",
-    "turbo": "^2.11.11",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22.22.2"
   }
