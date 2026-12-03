@@ -16,12 +16,12 @@
     "release:check": "pnpm lint && pnpm check-types && pnpm test && pnpm build && pnpm --filter @cp949/react-highlight-words pack:dry-run"
   },
   "devDependencies": {
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "turbo": "^2.11.13",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22.22.2"
   }
